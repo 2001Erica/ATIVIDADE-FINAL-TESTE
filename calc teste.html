@@ -1,0 +1,75 @@
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>calculadora area</title>
+</head>
+
+<body>
+
+    <input id="num1" type="number" placeholder="base">
+    <input id="num2" type="number" placeholder="altura">
+
+    <button id="area" onclick="calculo(area)">calcular area</button>
+    <button onclick="TESTAR()">TESTAR</button>
+    <button onclick="testarComponente()" id="Componentes">Rodar Testes Componentes</button>
+
+    <div id="resultado"></div>
+
+</body>
+
+<script>
+
+function calculo(operacao) {
+    const n1 = parseFloat(document.getElementById("num1").value);
+    const n2 = parseFloat(document.getElementById("num2").value);
+
+    const mensagem = document.getElementById("resultado");
+
+    mensagem.innerText = `resultado = ${operacao(n1, n2)}`;
+}
+
+function area(base, altura) {
+    if(base<0|| altura<0){
+        return"valor inexistente"
+    }
+    return base * altura;
+}
+
+function TESTAR() {
+    testar("area 5 x 4", area(5, 4), 20);
+}
+
+function testar(desc, result, esperado) {
+    if (result == esperado) {
+        console.log(desc);
+    } else {
+        console.log(`${desc} esperado ${esperado} resultado ${result}`);
+    }
+}
+
+function testarComponente() {
+
+    console.log("Testes de Componentes:");
+
+    const n1 = document.getElementById("num1");
+    const n2 = document.getElementById("num2");
+    const botaoArea = document.getElementById("area");
+    const resultado = document.getElementById("resultado");
+
+    if (!n1) console.log("Componente n1 não encontrado")
+    else console.log("Componente n1 OK")
+
+    if (!n2) console.log("Componente n2 não encontrado")
+    else console.log("Componente n2 OK")
+
+    if (!botaoArea) console.log("Botão área não encontrado")
+    else console.log("Botão área OK")
+
+    if (!resultado) console.log("Resultado não encontrado")
+    else console.log("Resultado OK")
+}
+
+</script>
+
+</html>
